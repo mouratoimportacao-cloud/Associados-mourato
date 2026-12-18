@@ -251,20 +251,21 @@ p {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 0.9rem;
 }
 
 .nav-link-btn {
   background: none;
   border: none;
   color: var(--text-body);
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0em;
   cursor: pointer;
   transition: color 0.2s;
   padding: 0.4rem 0;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
 }
 .nav-link-btn:hover {
   color: var(--gold-light);
@@ -272,6 +273,24 @@ p {
 .nav-link-btn.active {
   color: var(--gold-light);
   border-bottom-color: var(--gold-primary);
+}
+
+/* Header layout exato */
+.header-layout {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.55rem 1.5rem;
+  width: 100%;
+}
+.header-layout .nav-links {
+  justify-content: center;
+  gap: 1.5rem;
+}
+.header-layout .nav-link-btn {
+  font-size: 0.83rem;
+  padding: 0;
 }
 
 /* Grid Layouts */

@@ -3,8 +3,9 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'O Espectro', id: 'espectro' },
-  { label: 'Mercado de Capitais & Spread', id: 'spread' },
+  { label: 'Mercado de Capitais', id: 'spread' },
   { label: 'Consultoria Estratégica', id: 'consultoria' },
+  { label: 'Birôs de Crédito', id: 'biros' },
   { label: 'Simulador de Capital', id: 'simulador' },
   { label: 'Governança & Sigilo', id: 'governanca' },
 ];
@@ -33,49 +34,23 @@ export const Header = ({ onNavigate, onOpenContact, onOpenLogin }) => {
   return (
     <>
       <header className="header-institutional">
-        {/* Top institutional bar — oculta em mobile */}
-        <div style={{
-          background: '#05070B',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
-          padding: '0.35rem 2rem',
-          fontSize: '0.7rem',
-          letterSpacing: '0.1em',
-          color: '#64748B',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '0.5rem'
-        }} className="top-bar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-            <span>MANDATOS RESERVADOS</span>
-            <span>•</span>
-            <span>CNPJ: <strong style={{ color: '#CBD5E1' }}>38.377.738/0001-45</strong></span>
-            <span>•</span>
-            <span>SÃO PAULO — ATUAÇÃO NACIONAL</span>
-          </div>
-          <div style={{ letterSpacing: '0.12em', color: 'var(--gold-light)' }}>
-            QUALIDADE • CONFIANÇA • EXCELÊNCIA
-          </div>
-        </div>
-
         {/* Main bar */}
-        <div className="header-inner" style={{ padding: '0.75rem 2rem' }}>
+        <div className="header-layout">
 
           {/* Brand */}
           <div
             onClick={() => handleNav('hero')}
-            style={{ display: 'flex', alignItems: 'center', gap: '1rem', cursor: 'pointer' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer' }}
           >
             <img
               src="/mourato-seal-circle.png"
               alt="Mourato & Associados"
               loading="lazy"
-              width="54"
-              height="54"
+              width="44"
+              height="44"
               style={{
-                height: '54px',
-                width: '54px',
+                height: '44px',
+                width: '44px',
                 objectFit: 'contain',
                 borderRadius: '50%',
                 boxShadow: '0 4px 16px rgba(0,0,0,0.6), 0 0 12px rgba(197,168,105,0.3)',
@@ -84,27 +59,27 @@ export const Header = ({ onNavigate, onOpenContact, onOpenLogin }) => {
               onMouseEnter={(e) => e.target.style.transform = 'scale(1.06)'}
               onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
             />
-            <div>
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <div style={{
                 fontFamily: 'var(--font-serif)',
-                fontSize: '1.1rem',
+                fontSize: '1rem',
                 fontWeight: 800,
-                letterSpacing: '0.06em',
+                letterSpacing: '0.05em',
                 color: '#FFFFFF',
-                whiteSpace: 'nowrap'
+                whiteSpace: 'nowrap',
+                lineHeight: 1.2
               }}>
                 MOURATO <span style={{ color: 'var(--gold-primary)', fontWeight: 600 }}>&amp;</span> ASSOCIADOS
               </div>
               <div style={{
-                fontSize: '0.6rem',
-                letterSpacing: '0.12em',
+                fontSize: '0.56rem',
+                letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 color: 'var(--gold-light)',
                 fontWeight: 600,
-                marginTop: '-2px',
                 whiteSpace: 'nowrap'
               }}>
-                Assessoria Corporativa &amp; Estruturação
+                Qualidade • Confiança • Excelência
               </div>
             </div>
           </div>
@@ -119,20 +94,20 @@ export const Header = ({ onNavigate, onOpenContact, onOpenLogin }) => {
           </nav>
 
           {/* Actions desktop */}
-          <div className="header-actions-desktop" style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+          <div className="header-actions-desktop" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <button
               className="btn-secondary-subtle"
               onClick={onOpenLogin}
-              style={{ padding: '0.65rem 1.1rem', fontSize: '0.78rem', gap: '0.4rem', display: 'flex', alignItems: 'center' }}
+              style={{ padding: '0.55rem 1rem', fontSize: '0.78rem' }}
             >
               Login
             </button>
             <button
               className="btn-primary-gold"
               onClick={onOpenContact}
-              style={{ padding: '0.65rem 1.4rem', fontSize: '0.78rem' }}
+              style={{ padding: '0.55rem 1.2rem', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}
             >
-              Audiência Privada
+              Solicitar Consultoria
               <ArrowUpRight size={13} />
             </button>
           </div>
@@ -251,7 +226,7 @@ export const Header = ({ onNavigate, onOpenContact, onOpenLogin }) => {
               onClick={() => { setMenuOpen(false); onOpenContact(); }}
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              Audiência Privada
+              Solicitar Consultoria
               <ArrowUpRight size={13} />
             </button>
           </div>
