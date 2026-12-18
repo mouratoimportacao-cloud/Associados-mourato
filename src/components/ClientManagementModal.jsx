@@ -10806,6 +10806,7 @@ Website: https://www.mouratoassociados.com.br`;
                     if (!files.length) return;
                     const doc = (selectedClient.documento || selectedClient.cpf || selectedClient.cnpj || '').replace(/\D/g, '');
                     const resultados = [];
+                    let todosPassaram = true;
                     for (const file of files) {
                       const fd = new FormData();
                       fd.append('file', file);
@@ -10813,12 +10814,23 @@ Website: https://www.mouratoassociados.com.br`;
                       try {
                         const res = await fetch('http://localhost:9000/api/audit-pdf', { method: 'POST', body: fd });
                         const d = await res.json();
-                        resultados.push(file.name + ': ' + (d.success ? (d.doc_match === false ? '❌ CPF/CNPJ divergente — RECUSADO' : '✅ OK • Score ' + d.score + '/100 • ' + d.doc_type) : '❌ ' + (d.error || 'Erro')));
+                        const passou = d.success && d.doc_match !== false;
+                    resultados.push(file.name + ': ' + (d.success ? (d.doc_match === false ? '❌ CPF/CNPJ divergente — RECUSADO' : '✅ OK • Score ' + d.score + '/100 • ' + d.doc_type) : '❌ ' + (d.error || 'Erro')));
+                    if (!passou) todosPassaram = false;
                       } catch (err) {
                         resultados.push(file.name + ': ❌ Erro de conexão com Alfred');
                       }
                     }
                     alert('Resultado da Importação:\n\n' + resultados.join('\n'));
+                    if (todosPassaram && resultados.length > 0) {
+                      const novaEtapa = { status_esteira: 'EM_CONFERENCIA' };
+                      setClients(prev => {
+                        const updated = prev.map(cl => cl.id === selectedClient.id ? { ...cl, ...novaEtapa } : cl);
+                        try { localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(updated)); } catch (_) {}
+                        return updated;
+                      });
+                      setSelectedClient(prev => ({ ...prev, ...novaEtapa }));
+                    }
                   };
                   input.click();
                 }}
